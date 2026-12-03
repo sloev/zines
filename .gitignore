@@ -14,3 +14,7 @@ zine/*.log
 zine/*.fls
 zine/*.fdb_latexmk
 zine/*.out
+zine16/*.aux
+zine16/*.log
+zine16/*.fls
+zine16/*.fdb_latexmk
