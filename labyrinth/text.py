@@ -102,6 +102,7 @@ def load(gid, title, author, translator="", chapter_pattern=r"^\s*(Chapter|CHAPT
     paras = re.split(r"\n\s*\n", body)
     sentences, chapters, chapter_starts, subtitles = [], [], [], []
     chap, offset, pnum, just_headed = -1, 0, 0, False
+    in_note = False
     if chapter_pattern is None or first_chapter:
         chap = 0
         chapters.append(first_chapter or title); chapter_starts.append(0); subtitles.append("")
@@ -111,7 +112,11 @@ def load(gid, title, author, translator="", chapter_pattern=r"^\s*(Chapter|CHAPT
         offset = body.find(raw.strip()[:40], offset) if raw.strip() else offset
         if not p:
             continue
-        if p.startswith("[") and p.endswith("]"):    # Gutenberg illustration or editorial note
+        if in_note:                                   # inside a multi-paragraph [Illustration: ...]
+            in_note = not p.endswith("]")
+            continue
+        if p.startswith("["):                         # Gutenberg illustration or editorial note
+            in_note = not p.endswith("]")
             continue
         if cre.match(p) and len(p) < 80:
             chap += 1

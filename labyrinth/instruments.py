@@ -138,7 +138,7 @@ def loom(book, path, wmm=120.0, hmm=150.0, rows=150, top=12):
 
 
 # ------------------------------------------------------------------ echoes
-def echoes(book, path, wmm=120.0, hmm=62.0, min_count=6, max_count=60, max_zipf=5.0, min_span=0.02):
+def echoes(book, path, wmm=120.0, hmm=62.0, min_count=6, max_count=60, max_zipf=5.0, min_span=0.02, lw=0.06):
     from wordfreq import zipf_frequency
     toks = [(si, w) for si, w, start in _book_tokens(book)]
     idx = defaultdict(list)
@@ -154,7 +154,7 @@ def echoes(book, path, wmm=120.0, hmm=62.0, min_count=6, max_count=60, max_zipf=
              and w not in names and zipf_frequency(w, "en") < max_zipf]
     surf, ctx = _surface(path, wmm, hmm)
     base = hmm - 0.8
-    ctx.set_line_width(0.06)
+    ctx.set_line_width(lw)
     spans = []
     for w in words:
         ks = idx[w]
@@ -319,7 +319,7 @@ GROUP = {"i": "I", "me": "I", "my": "I", "mine": "I", "myself": "I", "you": "you
          "ourselves": "we", "they": "they", "them": "they", "their": "they", "themselves": "they"}
 
 
-def pronoun_walk(book, path, wmm=36.0, hmm=36.0):
+def pronoun_walk(book, path, wmm=36.0, hmm=36.0, line_mm=0.08):
     from .draw import draw_path
     steps, counts = [], Counter()
     for s in book.sentences:
@@ -328,7 +328,7 @@ def pronoun_walk(book, path, wmm=36.0, hmm=36.0):
             if k in PRONOUNS:
                 steps.append(PRONOUNS[k]); counts[GROUP[k]] += 1
     v = np.vstack([[0, 0], np.cumsum(np.array(steps, float), 0)])
-    draw_path(v, path, wmm, hmm, line_mm=0.08, fixed=((v.min(0) + v.max(0)) / 2, max(np.ptp(v[:, 0]), np.ptp(v[:, 1])) * 1.04))
+    draw_path(v, path, wmm, hmm, line_mm=line_mm, fixed=((v.min(0) + v.max(0)) / 2, max(np.ptp(v[:, 0]), np.ptp(v[:, 1])) * 1.04))
     total = sum(counts.values())
     end = v[-1]
     heading = (math.degrees(math.atan2(end[0], end[1])) + 360) % 360      # compass bearing, 0 = north

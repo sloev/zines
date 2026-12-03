@@ -1,0 +1,212 @@
+% LABYRINTHOGRAPHY — 16-page booklet. A5 (148.5 x 210 mm) pages in reading order.
+% Imposed for A3 by zine16/zine16-A3.tex. Images first; text is a caption.
+% Build: make && python3 zine16/figures16.py && make zine16
+\documentclass[9pt,twoside]{memoir}
+\setstocksize{210mm}{148.5mm}
+\settrimmedsize{\stockheight}{\stockwidth}{*}
+\setlrmarginsandblock{15mm}{12mm}{*}      % spine 15 mm, outer 12 mm
+\setulmarginsandblock{12mm}{12mm}{*}
+\setheadfoot{0mm}{6mm}
+\checkandfixthelayout
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{EBGaramond}[Path=../cache/fonts/, Extension=.otf, UprightFont=*-Regular,
+  ItalicFont=*-Italic, BoldFont=*-SemiBold, Numbers=OldStyle]
+\newfontfamily\monofont{IBMPlexMono}[Path=../cache/fonts/, Extension=.ttf, UprightFont=*-Regular,
+  BoldFont=*-Medium, LetterSpace=4]
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{tikz}
+\setlength\parindent{0pt}
+\setlength\parskip{0.4em}
+\raggedright
+\pagestyle{empty}
+\newcommand\lab[1]{\csname lab@#1\endcsname}
+\input{../build/the-trial/numbers.tex}
+\input{../build/compare/numbers.tex}
+\newcommand\fdir{../build/zine16/}
+\newcommand\cdir{../build/compare/}
+\newcommand\mono[1]{{\monofont\fontsize{6}{7.5}\selectfont\MakeUppercase{#1}}}
+% folio sits in the bottom margin, outside the live area
+\newcommand\folio{\vfill\noindent\makebox[\textwidth][\ifodd\value{page}r\else l\fi]{\mono{\thepage}}}
+\newcommand\kicker[1]{\noindent\mono{#1}\par\vspace{2mm}}
+\newcommand\zcap[1]{\par\vspace{2mm}{\fontsize{8.6}{10.8}\selectfont #1}\par}
+\newcommand\page[2]{\kicker{#1}#2\folio\newpage}
+\newcommand\full[1]{\noindent\includegraphics[width=\textwidth,height=160mm,keepaspectratio]{#1}}
+\newcommand\cell[3]{\begin{minipage}[t]{#2}\centering\includegraphics[width=#2,height=48mm,keepaspectratio]{#1}\\[0.8mm]\mono{#3}\end{minipage}}
+\newcommand\lcell[3]{\begin{minipage}[t]{#2}\centering\includegraphics[width=#2]{#1}\\[0.8mm]\mono{#3}\end{minipage}}
+\newcommand\vocabdisc[2]{\begin{tikzpicture}
+  \node[inner sep=0pt] (vd) {\includegraphics[width=#2]{#1}};
+  \draw[line width=0.3pt] (vd.center) circle ({\lab{vocab-rim}*#2});\end{tikzpicture}}
+\newcommand\disc[3]{\begin{minipage}[t]{#2}\centering\vocabdisc{#1}{#2}\\[0.8mm]\mono{#3}\end{minipage}}
+% five books in a 2-column grid: #1 prefix in build/zine16, #2 extension
+\newcommand\fivegrid[2]{%
+  \noindent\cell{\fdir #1the-trial.#2}{58mm}{The Trial}\hfill\cell{\fdir #1bartleby.#2}{58mm}{Bartleby}\par\vspace{1.5mm}
+  \noindent\cell{\fdir #1yellow-wallpaper.#2}{58mm}{The Yellow Wallpaper}\hfill\cell{\fdir #1heart-of-darkness.#2}{58mm}{Heart of Darkness}\par\vspace{1.5mm}
+  \noindent\cell{\fdir #1pride-and-prejudice.#2}{58mm}{Pride and Prejudice}\hfill}
+
+\begin{document}
+
+% ============================================================ 1 cover
+\noindent\mono{Labyrinthography}\hfill\mono{Novels drawn as walks}\par\vspace{1.5mm}
+\full{\fdir trial-right.pdf}
+\vfill
+\noindent\mono{The Trial, Franz Kafka, every sentence}\hfill\mono{zine 01}
+\newpage
+
+% ============================================================ 2 how to read
+\page{How to read these drawings}{%
+{\fontsize{13}{17}\selectfont Read a novel one sentence at a time, and walk.\par}
+\vspace{4mm}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.9pt,line cap=round]
+  % three example strokes: warm turns left, cold turns right, plain goes straight
+  \draw (0,0) -- (30,0);
+  \draw[line width=0.4pt,densely dotted] (30,0) -- (45,0);
+  \draw (30,0) -- (30,22); \node[anchor=south,font=\monofont\fontsize{6.5}{8}\selectfont] at (30,23) {WARM: LEFT};
+  \draw (30,0) -- (30,-22); \node[anchor=north,font=\monofont\fontsize{6.5}{8}\selectfont] at (30,-23) {COLD: RIGHT};
+  \draw (30,0) -- (62,0); \node[anchor=west,font=\monofont\fontsize{6.5}{8}\selectfont] at (63,0) {PLAIN: STRAIGHT};
+  \fill (0,0) circle (1.2);
+  \node[anchor=north,font=\monofont\fontsize{6.5}{8}\selectfont] at (14,-2) {ONE SENTENCE};
+\end{tikzpicture}
+\end{center}
+\vspace{4mm}
+{\fontsize{9.4}{12.4}\selectfont
+Every sentence is a straight line, as long as it has words. Before each line,
+turn: a quarter to the left if the sentence is warm, to the right if it is cold,
+straight on if it is plain.
+
+How a sentence feels is counted with a published list of some 3,400 English
+words, scored from $-5$ to $+5$. Names are not feelings and are not counted.
+
+Nothing is placed by hand. The drawing is the order of the book. On the cover,
+all \lab{sentences} sentences of Kafka's \emph{The Trial}.\par}
+}
+
+% ============================================================ 3
+\page{The Trial: graded angles}{%
+\full{\fdir trial-graded.pdf}
+\zcap{Each sentence turns only as far as it feels, from a slight lean to almost a right angle. The maze becomes a coastline.}
+}
+
+% ============================================================ 4
+\page{The Trial: rolling curves}{%
+\full{\fdir trial-rolling.pdf}
+\zcap{Walked word by word, turning at every word by the mood of the last twelve. No corners, only curves.}
+}
+
+% ============================================================ 5 the one close-up
+\page{Close-up: where the path crosses itself most}{%
+\noindent\includegraphics[width=\textwidth]{../build/pride-and-prejudice/cut-C.pdf}
+\zcap{A magnified window on \emph{Pride and Prejudice}. The sentences are the path. Running up through the centre is the sentence crossed by more others than any in the novel (21): Elizabeth defending Darcy to her family, ``his character was by no means so faulty, nor Wickham's so amiable''.}
+}
+
+% ============================================================ 6
+\page{Standing among the sentences}{%
+\vfill
+\noindent\includegraphics[width=\textwidth]{../build/zine/letters-pride-and-prejudice.png}
+\vfill
+\zcap{The busiest crossing of \emph{Pride and Prejudice}, from above. Every sentence stands on its line as flat black
+letters, and where the walk crosses itself, sentences pass through each other.}
+}
+
+% ============================================================ 7
+\page{The Trial as a shaft}{%
+\noindent\lcell{../build/the-trial/mineshaft-half.pdf}{54mm}{every word}\hfill
+\lcell{../build/the-trial/mineshaft-r.pdf}{54mm}{without ``like''}\par
+\zcap{Warm sentences tilt the walk up, cold ones down. Counted as the list says, \emph{The Trial} climbs. Leave out
+one word, \emph{like} (``like a dog'', a comparison, not affection), and it sinks.}
+}
+
+% ============================================================ 8 centrefold left
+\page{Five books in right angles}{%
+\fivegrid{right-}{pdf}
+\begin{minipage}[t]{58mm}\vspace{2mm}{\fontsize{8.6}{10.8}\selectfont Every feeling turns a right
+angle. Kafka, Melville, Gilman, Conrad, Austen: five walks, five shapes.\par}\end{minipage}\par
+}
+
+% ============================================================ 9 centrefold right
+\page{The same five in graded angles}{%
+\fivegrid{graded-}{pdf}
+\begin{minipage}[t]{58mm}\vspace{2mm}{\fontsize{8.6}{10.8}\selectfont Each sentence turns as far
+as it feels. Austen turns left (warm) \lab{c-pride-and-prejudice-left}\,\% of the time and right \lab{c-pride-and-prejudice-right}\,\%; Conrad and Melville lean cold.\par}\end{minipage}\par
+}
+
+% ============================================================ 10
+\page{Vocabulary records}{%
+\noindent\disc{\cdir vocab-the-trial.png}{46mm}{The Trial}\hfill\disc{\cdir vocab-bartleby.png}{46mm}{Bartleby}\par\vspace{2mm}
+\noindent\disc{\cdir vocab-yellow-wallpaper.png}{46mm}{The Yellow Wallpaper}\hfill\disc{\cdir vocab-heart-of-darkness.png}{46mm}{Heart of Darkness}\par\vspace{2mm}
+\noindent\disc{\cdir vocab-pride-and-prejudice.png}{46mm}{Pride and Prejudice}\hfill
+\begin{minipage}[t]{58mm}\vspace{2mm}{\fontsize{8.6}{10.8}\selectfont The dictionary as a record groove,
+commonest words at the centre, rarest at the rim. Each black dot is a word the book uses. Gilman's is the
+smallest and plainest; Austen and Conrad reach furthest out.\par}\end{minipage}\par
+}
+
+% ============================================================ 11
+\page{The loom}{%
+\noindent\lcell{\fdir loom-the-trial.pdf}{21mm}{Trial}\hfill\lcell{\fdir loom-bartleby.pdf}{21mm}{Bartleby}\hfill
+\lcell{\fdir loom-yellow-wallpaper.pdf}{21mm}{Wallpaper}\hfill\lcell{\fdir loom-heart-of-darkness.pdf}{21mm}{Darkness}\hfill
+\lcell{\fdir loom-pride-and-prejudice.pdf}{21mm}{Pride}\par
+\zcap{The names a book uses most are threads; the book runs down through them, a black stitch wherever a name
+appears. K.\ runs through \emph{The Trial} from the first page to the last.}
+}
+
+% ============================================================ 12
+\page{Echoes}{%
+\noindent\mono{The Trial}\par\vspace{0.8mm}\includegraphics[width=\textwidth,height=21mm,keepaspectratio]{\fdir echo-the-trial.pdf}\par\vspace{2.5mm}
+\noindent\mono{Bartleby}\par\vspace{0.8mm}\includegraphics[width=\textwidth,height=21mm,keepaspectratio]{\fdir echo-bartleby.pdf}\par\vspace{2.5mm}
+\noindent\mono{The Yellow Wallpaper}\par\vspace{0.8mm}\includegraphics[width=\textwidth,height=21mm,keepaspectratio]{\fdir echo-yellow-wallpaper.pdf}\par\vspace{2.5mm}
+\noindent\mono{Heart of Darkness}\par\vspace{0.8mm}\includegraphics[width=\textwidth,height=21mm,keepaspectratio]{\fdir echo-heart-of-darkness.pdf}\par\vspace{2.5mm}
+\noindent\mono{Pride and Prejudice}\par\vspace{0.8mm}\includegraphics[width=\textwidth,height=21mm,keepaspectratio]{\fdir echo-pride-and-prejudice.pdf}\par
+\zcap{Each recurring word is one arch over the length of the book, spanning the longest time the book forgets it.
+In \emph{The Yellow Wallpaper} the longest are \emph{yellow} and \emph{moonlight}.}
+}
+
+% ============================================================ 13
+\page{The pronoun walk}{%
+\fivegrid{pron-}{pdf}
+\begin{minipage}[t]{58mm}\vspace{2mm}{\fontsize{8.6}{10.8}\selectfont \emph{I} steps north,
+\emph{you} south, \emph{he} east, \emph{she} west. \emph{The Trial} walks east: it is told about K., never
+by him. Only Austen bends west, towards \emph{she}.\par}\end{minipage}\par
+}
+
+% ============================================================ 14
+\page{The clock}{%
+\fivegrid{clock-}{pdf}
+\begin{minipage}[t]{58mm}\vspace{2mm}{\fontsize{8.6}{10.8}\selectfont Every time of day a book
+mentions, on a 24-hour dial with midnight at the top; further out is later in the book. \emph{Bartleby}
+keeps office hours; \emph{The Yellow Wallpaper} lives at night (\lab{c-yellow-wallpaper-night}\,\% of its times).\par}\end{minipage}\par
+}
+
+% ============================================================ 15
+\page{How this was made}{%
+{\fontsize{8.4}{10.6}\selectfont
+\textsc{Texts.} Project Gutenberg: Kafka, \emph{The Trial} (tr.\ David Wyllie, a copyrighted Project Gutenberg
+eBook, drawn here only as shapes and numbers); Melville, \emph{Bartleby, the Scrivener}; Gilman, \emph{The
+Yellow Wallpaper}; Conrad, \emph{Heart of Darkness}; Austen, \emph{Pride and Prejudice}.
+
+\textsc{Feeling.} The AFINN-165 word list (F.\,Å. Nielsen, 2011), summed per sentence. Capitalised words in
+mid-sentence are names and are not counted.
+
+\textsc{Chance.} Every claim about order is tested against two hundred shuffles of the same sentences. After a
+cold sentence, Kafka writes another cold one \lab{pp-R}\,\% of the time; shuffled, \lab{base-R}\,\%.
+
+\textsc{Limits.} A word list does not hear irony, does not notice \emph{not}, and for a translation it reads the
+translator. The drawings show the surface of the words, in the order the author chose.
+
+\textsc{Words.} Rarity from the system dictionary, ordered by the \emph{wordfreq} corpus.\par}
+\vfill
+{\monofont\fontsize{5.8}{8}\selectfont
+LABYRINTHOGRAPHY / ZINE 01 / 16 PAGES, A5, BLACK ONLY, PAMPHLET STITCH\\
+SET IN EB GARAMOND AND IBM PLEX MONO\\
+CODE: GITHUB.COM/SLOEV/TYPOGRAPHY\_MAZE\par}
+}
+
+% ============================================================ 16 back cover
+\noindent\mono{Labyrinthography}\hfill\mono{zine 01}\par
+\vfill
+\begin{center}\vocabdisc{\cdir vocab-the-trial.png}{\textwidth}\end{center}
+\vfill
+\noindent\mono{Every dot is a word The Trial uses}\hfill\mono{\lab{c-the-trial-types} of \lab{vocab-words}}
+
+\end{document}

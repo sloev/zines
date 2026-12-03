@@ -31,4 +31,16 @@ clean:
 	rm -rf build
 	cd book && latexmk -C
 
-.PHONY: all clean zine
+.PHONY: all clean zine zine16
+
+# 16-page A5 booklet, imposed on two A3 sheets (duplex, flip on long edge)
+zine16: zine16/zine16.pdf zine16/zine16-A3.pdf
+
+build/zine16/trial-right.pdf: zine16/figures16.py labyrinth/*.py
+	python3 zine16/figures16.py
+
+zine16/zine16.pdf: zine16/zine16.tex build/zine16/trial-right.pdf build/compare/numbers.tex build/the-trial/numbers.tex
+	cd zine16 && latexmk -lualatex -interaction=nonstopmode -halt-on-error zine16.tex
+
+zine16/zine16-A3.pdf: zine16/zine16-A3.tex zine16/zine16.pdf
+	cd zine16 && lualatex -interaction=nonstopmode zine16-A3.tex && lualatex -interaction=nonstopmode zine16-A3.tex

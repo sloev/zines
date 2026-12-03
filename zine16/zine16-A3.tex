@@ -1,0 +1,45 @@
+% Imposition of zine16.pdf (16 A5 pages) onto two A3 sheets, printed double-sided.
+% Each A3 side (297 x 420 mm, portrait) holds two A4-landscape spreads, one above the other.
+% Print duplex, flip on LONG edge, 100 % (no "fit to page"). Cut each sheet across the
+% middle (ticks at 210 mm), nest the four A4 sheets in order, fold, and pamphlet-stitch
+% through the three marks on the centre spread (pages 8|9).
+%
+%   Sheet X front: [16|1] above [14|3]     Sheet X back: [2|15] above [4|13]
+%   Sheet Y front: [12|5] above [10|7]     Sheet Y back: [6|11] above [8|9]
+\documentclass{article}
+\usepackage[paperwidth=297mm,paperheight=420mm,margin=0mm]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fontspec}
+\newfontfamily\monofont{IBMPlexMono}[Path=../cache/fonts/, Extension=.ttf, UprightFont=*-Regular]
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\newcommand\zp[1]{\includegraphics[page=#1,width=148.5mm,height=210mm]{zine16.pdf}}
+% #1 #2 top spread (left|right), #3 #4 bottom spread, #5 label, #6 =1 for sewing guides
+\newcommand\side[6]{%
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]
+  \node[anchor=north west,inner sep=0] at (0,0)     {\zp{#1}};
+  \node[anchor=north west,inner sep=0] at (148.5,0) {\zp{#2}};
+  \node[anchor=north west,inner sep=0] at (0,210)   {\zp{#3}};
+  \node[anchor=north west,inner sep=0] at (148.5,210){\zp{#4}};
+  \begin{scope}[line width=0.15mm]
+    % cut ticks across the middle, at both edges
+    \draw (0,210) -- (6,210);  \draw (291,210) -- (297,210);
+    % fold ticks on the spine of each spread, top and bottom of each half
+    \foreach \y in {0,204,216,414} \draw (148.5,\y) -- (148.5,\y+4);
+    % hairline crosses where the cut meets the fold
+    \draw (145.5,210) -- (151.5,210);
+  \end{scope}
+  \ifnum#6=1
+    % sewing guides on the centre spread: middle hole at the vertical centre, others 25 mm from the edges
+    \foreach \y in {235,315,395} \draw[line width=0.1mm] (148.5,\y) circle (0.6);
+  \fi
+  % (#5: sheet name, kept out of print so it never lands on a page)
+\end{tikzpicture}\null\newpage}
+
+\begin{document}
+\side{16}{1}{14}{3}{SHEET X FRONT}{0}
+\side{2}{15}{4}{13}{SHEET X BACK / FLIP ON LONG EDGE}{0}
+\side{12}{5}{10}{7}{SHEET Y FRONT}{0}
+\side{6}{11}{8}{9}{SHEET Y BACK / STITCH HERE}{1}
+\end{document}

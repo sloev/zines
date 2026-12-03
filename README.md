@@ -84,3 +84,20 @@ make && make zine
 
 The Trial pages quote and draw David Wyllie's translation (a copyrighted Project Gutenberg eBook);
 get permission before selling copies.
+
+## The 16-page booklet
+
+`make zine16` (after `make` and `python3 zine/figures.py pride-and-prejudice`) builds
+`zine16/zine16.pdf`, sixteen A5 pages in reading order, and `zine16/zine16-A3.pdf`, the
+same pages imposed four to a side on two A3 sheets:
+
+| sheet | front (top / bottom) | back (top / bottom) |
+|---|---|---|
+| X | 16\|1 / 14\|3 | 2\|15 / 4\|13 |
+| Y | 12\|5 / 10\|7 | 6\|11 / 8\|9 |
+
+Print double-sided at 100 %, flipping on the long edge. Cut each sheet across the middle
+(ticks at 210 mm), nest the four halves with 8|9 innermost, fold on the spine ticks and
+pamphlet-stitch through the three small rings on 8|9 (centre, and 25 mm from top and
+bottom). There is no bleed: two A4 spreads fill an A3 sheet exactly, so every image sits
+inside a 12 mm margin (15 mm at the spine).
