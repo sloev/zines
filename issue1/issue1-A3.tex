@@ -1,11 +1,9 @@
-% Imposition of zine16.pdf (16 A5 pages) onto two A3 sheets, printed double-sided.
+% Imposition of issue1.pdf (32 A5 pages) onto four A3 sheets, printed double-sided.
 % Each A3 side (297 x 420 mm, portrait) holds two A4-landscape spreads, one above the other.
 % Print duplex, flip on LONG edge, 100 % (no "fit to page"). Cut each sheet across the
-% middle (ticks at 210 mm), nest the four A4 sheets in order, fold, and pamphlet-stitch
-% through the three marks on the centre spread (pages 8|9).
-%
-%   Sheet X front: [16|1] above [14|3]     Sheet X back: [2|15] above [4|13]
-%   Sheet Y front: [12|5] above [10|7]     Sheet Y back: [6|11] above [8|9]
+% middle (ticks at 210 mm): eight A4 sheets. Nest them in order (sheet 1 top half outermost,
+% sheet 4 bottom half innermost), fold, and pamphlet-stitch through the three rings on 16|17.
+% Generated page pairs: front = outer pairs, back = inner pairs.
 \documentclass{article}
 \usepackage[paperwidth=297mm,paperheight=420mm,margin=0mm]{geometry}
 \usepackage{graphicx}
@@ -14,7 +12,7 @@
 \newfontfamily\monofont{IBMPlexMono}[Path=../cache/fonts/, Extension=.ttf, UprightFont=*-Regular]
 \pagestyle{empty}
 \setlength\parindent{0pt}
-\newcommand\zp[1]{\includegraphics[page=#1,width=148.5mm,height=210mm]{zine16.pdf}}
+\newcommand\zp[1]{\includegraphics[page=#1,width=148.5mm,height=210mm]{issue1.pdf}}
 % #1 #2 top spread (left|right), #3 #4 bottom spread, #5 label, #6 =1 for sewing guides
 \newcommand\side[6]{%
 \begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]
@@ -38,8 +36,12 @@
 \end{tikzpicture}\null\newpage}
 
 \begin{document}
-\side{16}{1}{14}{3}{SHEET X FRONT}{0}
-\side{2}{15}{4}{13}{SHEET X BACK / FLIP ON LONG EDGE}{0}
-\side{12}{5}{10}{7}{SHEET Y FRONT}{0}
-\side{6}{11}{8}{9}{SHEET Y BACK / STITCH HERE}{1}
+\side{32}{1}{30}{3}{SHEET 1 FRONT}{0}
+\side{2}{31}{4}{29}{SHEET 1 BACK}{0}
+\side{28}{5}{26}{7}{SHEET 2 FRONT}{0}
+\side{6}{27}{8}{25}{SHEET 2 BACK}{0}
+\side{24}{9}{22}{11}{SHEET 3 FRONT}{0}
+\side{10}{23}{12}{21}{SHEET 3 BACK}{0}
+\side{20}{13}{18}{15}{SHEET 4 FRONT}{0}
+\side{14}{19}{16}{17}{SHEET 4 BACK}{1}
 \end{document}

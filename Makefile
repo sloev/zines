@@ -31,16 +31,16 @@ clean:
 	rm -rf build
 	cd book && latexmk -C
 
-.PHONY: all clean zine zine16
+.PHONY: all clean zine issue1
 
-# 16-page A5 booklet, imposed on two A3 sheets (duplex, flip on long edge)
-zine16: zine16/zine16.pdf zine16/zine16-A3.pdf
+# Labyrinthography, Issue #1: 32 A5 pages imposed on four A3 sheets (duplex, flip on long edge)
+issue1: issue1/issue1.pdf issue1/issue1-A3.pdf
 
-build/zine16/trial-right.pdf: zine16/figures16.py labyrinth/*.py
-	python3 zine16/figures16.py
+build/issue1/first-steps.tex: issue1/figures.py labyrinth/*.py
+	python3 issue1/figures.py letters
 
-zine16/zine16.pdf: zine16/zine16.tex build/zine16/trial-right.pdf build/compare/numbers.tex build/the-trial/numbers.tex
-	cd zine16 && latexmk -lualatex -interaction=nonstopmode -halt-on-error zine16.tex
+issue1/issue1.pdf: issue1/issue1.tex build/issue1/first-steps.tex build/compare/numbers.tex build/the-trial/numbers.tex
+	cd issue1 && latexmk -lualatex -interaction=nonstopmode -halt-on-error issue1.tex
 
-zine16/zine16-A3.pdf: zine16/zine16-A3.tex zine16/zine16.pdf
-	cd zine16 && lualatex -interaction=nonstopmode zine16-A3.tex && lualatex -interaction=nonstopmode zine16-A3.tex
+issue1/issue1-A3.pdf: issue1/issue1-A3.tex issue1/issue1.pdf
+	cd issue1 && lualatex -interaction=nonstopmode issue1-A3.tex && lualatex -interaction=nonstopmode issue1-A3.tex
