@@ -9,12 +9,8 @@ book/*.toc
 build-*.log
 build/
 cache/
-issue1/*.aux
-issue1/*.fdb_latexmk
-issue1/*.fls
-issue1/*.log
-zine/*.aux
-zine/*.fdb_latexmk
-zine/*.fls
-zine/*.log
-zine/*.out
+zines/**/*.aux
+zines/**/*.fdb_latexmk
+zines/**/*.fls
+zines/**/*.log
+zines/**/*.out

@@ -70,39 +70,15 @@ make            # = python3 -m labyrinth.build + labyrinth.experiments for each 
 
 `book/main.pdf` is the current specimen.
 
-## The zine
+## Zines
 
-`zine/` is a 48-page A5 zine version of the book: dense grids of drawings for all five books, each walked with right angles and with graded angles (and rolling curves), black only.
+Zines made with the engine live in [`zines/`](zines/), one folder per zine and one per issue
+inside it (`zines/<zine>/issue-NN/`). See [`zines/README.md`](zines/README.md).
 
 ```
-make && make zine
+make            # analyse the books and build the essay book (book/main.pdf)
+make zines      # every issue of every zine
 ```
 
-- `zine/zine.pdf`: reading order, for screen and proofs.
-- `zine/zine-print.pdf`: 12 A4 sheets, imposed for saddle stitching. Print double-sided, flip on the short edge,
-  stack in order, fold, staple twice on the fold.
-
-The Trial pages quote and draw David Wyllie's translation (a copyrighted Project Gutenberg eBook);
-get permission before selling copies.
-
-## Issue #1 (32 pages, A3 imposed)
-
-`make issue1` (after `make` and `python3 zine/figures.py`) builds `issue1/issue1.pdf`, 32 A5
-pages in reading order, and `issue1/issue1-A3.pdf`, the same pages four to a side on four A3
-sheets. Every figure is drawn at its printed size (lines of at least 0.1 mm).
-
-| sheet | front (top / bottom) | back (top / bottom) |
-|---|---|---|
-| 1 | 32\|1 / 30\|3 | 2\|31 / 4\|29 |
-| 2 | 28\|5 / 26\|7 | 6\|27 / 8\|25 |
-| 3 | 24\|9 / 22\|11 | 10\|23 / 12\|21 |
-| 4 | 20\|13 / 18\|15 | 14\|19 / 16\|17 |
-
-Print double-sided at 100 %, flipping on the long edge. Cut each sheet across the middle
-(ticks at 210 mm) to get eight A4 sheets; nest them in order, sheet 1 top half outermost and
-sheet 4 bottom half (16|17) innermost. Fold on the spine ticks and pamphlet-stitch through the
-three small rings on 16|17 (centre, and 25 mm from top and bottom). No bleed: two A4 spreads
-fill an A3 sheet exactly, so every image sits inside a 12 mm margin (15 mm at the spine).
-
-The Trial (David Wyllie's translation is copyrighted) appears only as drawings and numbers;
-every page with readable sentences uses the public-domain books.
+They are published at <https://supernihil.party/zines>; the GitHub Pages site in
+[`docs/`](docs/) forwards there.

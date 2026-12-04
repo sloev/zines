@@ -1,6 +1,6 @@
 % LABYRINTHOGRAPHY, ISSUE #1 — 32 A5 pages (148.5 x 210 mm) in reading order.
-% Imposed four pages to a side on four A3 sheets by issue1/issue1-A3.tex.
-% Build: make && python3 zine/figures.py && python3 issue1/figures.py letters && make issue1
+% Imposed four pages to a side on four A3 sheets by issue-01-A3.tex.
+% Build (from the repository root): make labyrinthography-01
 \documentclass[9pt,twoside]{memoir}
 \setstocksize{210mm}{148.5mm}
 \settrimmedsize{\stockheight}{\stockwidth}{*}
@@ -10,11 +10,11 @@
 \checkandfixthelayout
 \usepackage{fontspec}
 \defaultfontfeatures{Ligatures=TeX}
-\setmainfont{EBGaramond}[Path=../cache/fonts/, Extension=.otf, UprightFont=*-Regular,
+\setmainfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular,
   ItalicFont=*-Italic, BoldFont=*-SemiBold, Numbers=OldStyle]
-\newfontfamily\figfont{EBGaramond}[Path=../cache/fonts/, Extension=.otf, UprightFont=*-Regular,
+\newfontfamily\figfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular,
   ItalicFont=*-Italic, BoldFont=*-SemiBold, Numbers={Lining,Monospaced}]
-\newfontfamily\monofont{IBMPlexMono}[Path=../cache/fonts/, Extension=.ttf, UprightFont=*-Regular,
+\newfontfamily\monofont{IBMPlexMono}[Extension=.ttf, UprightFont=*-Regular,
   BoldFont=*-Medium, LetterSpace=4]
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -28,10 +28,10 @@
 \raggedright
 \pagestyle{empty}
 \newcommand\lab[1]{\csname lab@#1\endcsname}
-\input{../build/the-trial/numbers.tex}
-\input{../build/compare/numbers.tex}
-\newcommand\idir{../build/issue1/}
-\newcommand\cdir{../build/compare/}
+\input{../../../build/the-trial/numbers.tex}
+\input{../../../build/compare/numbers.tex}
+\newcommand\idir{../../../build/zines/labyrinthography/issue-01/}
+\newcommand\cdir{../../../build/compare/}
 % ---- page grammar
 \newcommand\mono[1]{{\monofont\fontsize{5.8}{7.2}\selectfont\MakeUppercase{#1}}}
 \newcommand\folio{\vfill\noindent\makebox[\textwidth][\ifodd\value{page}r\else l\fi]{\mono{\thepage}}}
@@ -115,7 +115,7 @@ that Elizabeth is teasing him.}
 
 % ============================================================ 3
 \kicker{The Trial, Franz Kafka, 1925: right angles, with the places a program found}
-\noindent\scalebox{0.93}{\labelledfigure{../build/the-trial/maze.pdf}{../build/the-trial/maze-labels.tex}}\par
+\noindent\scalebox{0.93}{\labelledfigure{../../../build/the-trial/maze.pdf}{../../../build/the-trial/maze-labels.tex}}\par
 \zcap{Knots are where the path crosses itself most; the hub, the sentence crossed most often; the return, two
 sentences far apart that cross; the coil, the tightest spiral; the corridor, the longest plain run.}
 \folio\newpage
@@ -151,7 +151,7 @@ Shuffled, \lab{base-R}\,\%.\par}
 \mono{pairs of consecutive sentences: in the novel / in two hundred shuffles}
 \end{center}
 \vspace{1mm}
-\noindent\includegraphics[width=\textwidth]{../build/the-trial/zoom-A.pdf}\par
+\noindent\includegraphics[width=\textwidth]{../../../build/the-trial/zoom-A.pdf}\par
 \zcap{Shuffle the sentences like cards, two hundred times: same sentences, same feelings, only the order lost. Warmth
 lingers too (\lab{pp-L}\,\% against \lab{base-L}\,\%). Above, Knot~I enlarged: \lab{knotA-legend}. Scenes hundreds
 of pages apart share one patch of ground.}
@@ -162,7 +162,7 @@ of pages apart share one patch of ground.}
 \begin{center}
 \begin{tikzpicture}[x=100mm,y=1mm, font=\figfont\fontsize{7}{8}\selectfont]
   \begin{scope}[yshift=10mm]
-  \pgfplotstableread{../build/the-trial/knot-time.dat}\kt
+  \pgfplotstableread{../../../build/the-trial/knot-time.dat}\kt
   \pgfplotstableforeachcolumnelement{y}\of\kt\as\kcell{%
     \pgfplotstablegetelem{\pgfplotstablerow}{x}\of\kt
     \fill (\pgfplotsretval-0.0125,0) rectangle ++(0.025,\kcell*0.5);}
@@ -223,7 +223,7 @@ each sentence turning only as far as it feels.}
 % ============================================================ 10
 \zpage{Rolling curves, and a river}{%
 \noindent\includegraphics[width=\textwidth]{\idir pp-rolling-high.png}\par\vspace{2mm}
-\noindent\includegraphics[width=\textwidth]{../build/zine/letters-heart-of-darkness.png}\par
+\noindent\includegraphics[width=\textwidth]{../../../build/zines/labyrinthography/issue-00/letters-heart-of-darkness.png}\par
 \zcap{Above, \emph{Pride and Prejudice} in rolling curves: the walker turns at every word, and the sentences stand
 along curves. Below, the busiest junction of \emph{Heart of Darkness}, in right angles.}
 }
@@ -271,7 +271,7 @@ Only \emph{The Trial} changes direction with one word.}
 
 % ============================================================ 14
 \zpage{Close-up: where the path crosses itself most}{%
-\noindent\includegraphics[width=\textwidth]{../build/pride-and-prejudice/cut-C.pdf}\par
+\noindent\includegraphics[width=\textwidth]{../../../build/pride-and-prejudice/cut-C.pdf}\par
 \zcap{A magnified window on \emph{Pride and Prejudice}; the sentences are the path. Running up through the centre is
 the sentence crossed by more others than any in the novel (21): Elizabeth defending Darcy to her family, ``his
 character was by no means so faulty, nor Wickham's so amiable''. Twenty-one other sentences, from all over the book,
@@ -280,8 +280,8 @@ pass across it.}
 
 % ============================================================ 15
 \zpage{Among the letters}{%
-\begin{center}\fcell{../build/zine/letters-bartleby.png}{108mm}{Bartleby}\par\vspace{3mm}
-\fcell{../build/zine/letters-yellow-wallpaper.png}{108mm}{The Yellow Wallpaper}\end{center}
+\begin{center}\fcell{../../../build/zines/labyrinthography/issue-00/letters-bartleby.png}{108mm}{Bartleby}\par\vspace{3mm}
+\fcell{../../../build/zines/labyrinthography/issue-00/letters-yellow-wallpaper.png}{108mm}{The Yellow Wallpaper}\end{center}
 \zcap{The busiest junctions of Melville's office and Gilman's room, from above: every sentence a line of standing
 letters, every crossing two sentences passing through each other.}
 }

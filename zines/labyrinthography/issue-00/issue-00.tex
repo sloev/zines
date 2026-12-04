@@ -9,11 +9,11 @@
 \checkandfixthelayout
 \usepackage{fontspec}
 \defaultfontfeatures{Ligatures=TeX}
-\setmainfont{EBGaramond}[Path=../cache/fonts/, Extension=.otf, UprightFont=*-Regular,
+\setmainfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular,
   ItalicFont=*-Italic, BoldFont=*-SemiBold, Numbers=OldStyle]
-\newfontfamily\figfont{EBGaramond}[Path=../cache/fonts/, Extension=.otf, UprightFont=*-Regular,
+\newfontfamily\figfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular,
   ItalicFont=*-Italic, BoldFont=*-SemiBold, Numbers={Lining,Monospaced}]
-\newfontfamily\monofont{IBMPlexMono}[Path=../cache/fonts/, Extension=.ttf, UprightFont=*-Regular,
+\newfontfamily\monofont{IBMPlexMono}[Extension=.ttf, UprightFont=*-Regular,
   BoldFont=*-Medium, LetterSpace=4]
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -27,9 +27,9 @@
 \raggedright
 \pagestyle{empty}
 \newcommand\lab[1]{\csname lab@#1\endcsname}
-\input{../build/the-trial/numbers.tex}
-\input{../build/compare/numbers.tex}
-\input{../build/zine/first-steps.tex}
+\input{../../../build/the-trial/numbers.tex}
+\input{../../../build/compare/numbers.tex}
+\input{../../../build/zines/labyrinthography/issue-00/first-steps.tex}
 % ---- page grammar
 \newcommand\mono[1]{{\monofont\fontsize{5.6}{7}\selectfont\MakeUppercase{#1}}}
 \newcommand\folio{\vfill\noindent\makebox[\textwidth][\ifodd\value{page}r\else l\fi]{\mono{\thepage}}}
@@ -38,8 +38,8 @@
 \newcommand\zcap[1]{\par\vspace{1.6mm}{\fontsize{8.2}{10.2}\selectfont #1}\par}
 \newcommand\body{\fontsize{8}{10}\selectfont}
 \newcommand\bk[1]{\emph{\lab{c-#1-title}}}
-\newcommand\cdir{../build/compare/}
-\newcommand\zdir{../build/zine/}
+\newcommand\cdir{../../../build/compare/}
+\newcommand\zdir{../../../build/zines/labyrinthography/issue-00/}
 % generated label files and records
 \newcommand\lblhead[1]{\MakeUppercase{#1}}
 \newcommand\lblletter[1]{#1}
@@ -74,9 +74,9 @@
   \vspace{-1mm}\noindent{\fontsize{7.8}{9.6}\selectfont The same book, each sentence turning only as far as it
   feels: a faint feeling leans, a strong one folds. Opposite, every feeling is a right angle.}\folio\newpage
   \kicker{#2c}{#3: eight places, magnified}
-  \noindent\cell{../build/#1/cut-A.pdf}{41mm}{A knot I}\hfill\cell{../build/#1/cut-B.pdf}{41mm}{B knot II}\hfill\cell{../build/#1/cut-C.pdf}{41mm}{C hub}\par\vspace{1.6mm}
-  \noindent\cell{../build/#1/cut-D.pdf}{41mm}{D return}\hfill\cell{../build/#1/cut-E.pdf}{41mm}{E coil}\hfill\cell{../build/#1/cut-F.pdf}{41mm}{F darkest}\par\vspace{1.6mm}
-  \noindent\cell{../build/#1/cut-G.pdf}{41mm}{G corridor}\hfill\cell{../build/#1/cut-H.pdf}{41mm}{H palimpsest}\hfill
+  \noindent\cell{../../../build/#1/cut-A.pdf}{41mm}{A knot I}\hfill\cell{../../../build/#1/cut-B.pdf}{41mm}{B knot II}\hfill\cell{../../../build/#1/cut-C.pdf}{41mm}{C hub}\par\vspace{1.6mm}
+  \noindent\cell{../../../build/#1/cut-D.pdf}{41mm}{D return}\hfill\cell{../../../build/#1/cut-E.pdf}{41mm}{E coil}\hfill\cell{../../../build/#1/cut-F.pdf}{41mm}{F darkest}\par\vspace{1.6mm}
+  \noindent\cell{../../../build/#1/cut-G.pdf}{41mm}{G corridor}\hfill\cell{../../../build/#1/cut-H.pdf}{41mm}{H palimpsest}\hfill
   \begin{minipage}[t]{41mm}\vspace{0pt}{\fontsize{7.4}{9.2}\selectfont Each square is a window on the walk at a
   place a program found: the densest knots (A, B), the most-crossed sentence (C), two far-apart sentences that
   cross (D), the tightest spiral (E), the coldest thirty sentences (F), the longest plain run (G) and a
@@ -95,7 +95,7 @@
 \begin{document}
 
 % =================================================================== 1 cover
-\noindent\mono{Labyrinthography}\hfill\mono{zine 01}\par\vspace{2mm}
+\noindent\mono{Labyrinthography}\hfill\mono{issue 00, pilot}\par\vspace{2mm}
 \begin{center}\includegraphics[width=\textwidth,height=160mm,keepaspectratio]{\zdir cover-maze.pdf}\end{center}
 \vfill
 \noindent\mono{Novels drawn as the walk their sentences make}\hfill\mono{five books}
@@ -127,15 +127,15 @@ what. Opposite: the whole of \emph{The Trial}, \lab{sentences} sentences,
 
 % =================================================================== 3 the maze
 \kicker{02}{The Trial, Franz Kafka, 1925, tr. David Wyllie}
-\noindent\scalebox{0.95}{\labelledfigure{../build/the-trial/maze.pdf}{../build/the-trial/maze-labels.tex}}
+\noindent\scalebox{0.95}{\labelledfigure{../../../build/the-trial/maze.pdf}{../../../build/the-trial/maze-labels.tex}}
 \par\vspace{1mm}
 \noindent{\monofont\fontsize{5.2}{6.6}\selectfont A KNOT I\quad B KNOT II\quad C HUB\quad D RETURN\quad E COIL\quad F DARKEST\quad G CORRIDOR\quad H PALIMPSEST\par}
 \folio\newpage
 
 % =================================================================== 4
 \zpage{03}{The Trial: A to D}{%
-\noindent\cell{../build/the-trial/cut-A.pdf}{57mm}{A knot I}\hfill\cell{../build/the-trial/cut-B.pdf}{57mm}{B knot II}\par\vspace{2mm}
-\noindent\cell{../build/the-trial/cut-C.pdf}{57mm}{C hub}\hfill\cell{../build/the-trial/cut-D.pdf}{57mm}{D return}\par\vspace{1mm}
+\noindent\cell{../../../build/the-trial/cut-A.pdf}{57mm}{A knot I}\hfill\cell{../../../build/the-trial/cut-B.pdf}{57mm}{B knot II}\par\vspace{2mm}
+\noindent\cell{../../../build/the-trial/cut-C.pdf}{57mm}{C hub}\hfill\cell{../../../build/the-trial/cut-D.pdf}{57mm}{D return}\par\vspace{1mm}
 \begin{multicols}{2}\fontsize{7.8}{9.7}\selectfont
 \textsc{Knots.} The densest tangle, \lab{knotA-crossings} crossings among
 \lab{knotA-nsent} sentences, is not one scene: Block's account of his case
@@ -153,8 +153,8 @@ court offices, and K.\ alone in the cathedral.
 
 % =================================================================== 5
 \zpage{04}{The Trial: E to H}{%
-\noindent\cell{../build/the-trial/cut-E.pdf}{57mm}{E coil}\hfill\cell{../build/the-trial/cut-F.pdf}{57mm}{F darkest}\par\vspace{2mm}
-\noindent\cell{../build/the-trial/cut-G.pdf}{57mm}{G corridor}\hfill\cell{../build/the-trial/cut-H.pdf}{57mm}{H palimpsest}\par\vspace{1mm}
+\noindent\cell{../../../build/the-trial/cut-E.pdf}{57mm}{E coil}\hfill\cell{../../../build/the-trial/cut-F.pdf}{57mm}{F darkest}\par\vspace{2mm}
+\noindent\cell{../../../build/the-trial/cut-G.pdf}{57mm}{G corridor}\hfill\cell{../../../build/the-trial/cut-H.pdf}{57mm}{H palimpsest}\par\vspace{1mm}
 \begin{multicols}{2}\fontsize{7.8}{9.7}\selectfont
 \textsc{Coil.} The tightest spiral: \lab{coil-q} quarter turns in twelve
 sentences, the lawyer reporting progress, ``the results are very encouraging''.
@@ -212,8 +212,8 @@ ties together.
 
 % =================================================================== 7
 \zpage{06}{The shaft, and one word}{%
-\noindent\cell{../build/the-trial/mineshaft-half.pdf}{63mm}{every word scored}\hfill
-\cell{../build/the-trial/mineshaft-r.pdf}{63mm}{without "like"}\par\vspace{2mm}
+\noindent\cell{../../../build/the-trial/mineshaft-half.pdf}{63mm}{every word scored}\hfill
+\cell{../../../build/the-trial/mineshaft-r.pdf}{63mm}{without "like"}\par\vspace{2mm}
 \begin{multicols}{2}\body
 Build the walk in three dimensions. Warm sentences still turn left, but now they
 also tilt the path up; cold sentences turn it right and tilt it down. Seen from
@@ -230,28 +230,28 @@ about the method, not about Kafka.
 
 % =================================================================== 8
 \zpage{07}{Standing among the sentences}{%
-\noindent\includegraphics[width=0.9\textwidth]{../build/the-trial/variants/quarter-high.png}\par\vspace{1.5mm}
-\noindent\includegraphics[width=0.9\textwidth]{../build/the-trial/variants/quarter-stand.png}\par
+\noindent\includegraphics[width=0.9\textwidth]{../../../build/the-trial/variants/quarter-high.png}\par\vspace{1.5mm}
+\noindent\includegraphics[width=0.9\textwidth]{../../../build/the-trial/variants/quarter-stand.png}\par
 \zcap{The busiest junction of \emph{The Trial}, from above and at eye level. Every sentence stands on its line as
 flat black letters casting shadows; seen from behind, they are mirrored.}
 }
 
 % =================================================================== 9
 \zpage{08}{Other ways to stand}{%
-\noindent\includegraphics[width=0.9\textwidth]{../build/the-trial/variants/graded-high.png}\par\vspace{1.5mm}
-\noindent\includegraphics[width=0.9\textwidth]{../build/the-trial/variants/rolling-high.png}\par
+\noindent\includegraphics[width=0.9\textwidth]{../../../build/the-trial/variants/graded-high.png}\par\vspace{1.5mm}
+\noindent\includegraphics[width=0.9\textwidth]{../../../build/the-trial/variants/rolling-high.png}\par
 \zcap{Above: graded turns, each sentence turning only as far as it feels. Below: rolling turns, the walker turning
 at every word, so the sentences stand along curves.}
 }
 
 % =================================================================== 10
 \zpage{09}{Three ways to walk The Trial: right angles, graded angles, rolling curves}{%
-\noindent\cell{../build/the-trial/variants/quarter-plan.pdf}{40mm}{right angles}\hfill
-\cell{../build/the-trial/variants/graded-plan.pdf}{40mm}{graded angles}\hfill
-\cell{../build/the-trial/variants/rolling-plan.pdf}{40mm}{rolling curves}\par\vspace{2mm}
-\noindent\cell{../build/the-trial/variants/quarter-shaft.pdf}{40mm}{right angles: shaft}\hfill
-\cell{../build/the-trial/variants/graded-shaft.pdf}{40mm}{graded: shaft}\hfill
-\cell{../build/the-trial/variants/rolling-shaft.pdf}{40mm}{rolling: shaft}\par\vspace{1mm}
+\noindent\cell{../../../build/the-trial/variants/quarter-plan.pdf}{40mm}{right angles}\hfill
+\cell{../../../build/the-trial/variants/graded-plan.pdf}{40mm}{graded angles}\hfill
+\cell{../../../build/the-trial/variants/rolling-plan.pdf}{40mm}{rolling curves}\par\vspace{2mm}
+\noindent\cell{../../../build/the-trial/variants/quarter-shaft.pdf}{40mm}{right angles: shaft}\hfill
+\cell{../../../build/the-trial/variants/graded-shaft.pdf}{40mm}{graded: shaft}\hfill
+\cell{../../../build/the-trial/variants/rolling-shaft.pdf}{40mm}{rolling: shaft}\par\vspace{1mm}
 \begin{multicols}{2}\body
 \textsc{Right angles.} Every feeling, mild or violent, turns a quarter: a maze.
 
@@ -548,21 +548,21 @@ feelings, not their size, still decides where each walk goes.}
 
 % =================================================================== 34
 \zpage{25}{Five shafts}{%
-\noindent\cell{../build/the-trial/mineshaft-half.pdf}{24mm}{Trial}\hfill\cell{../build/bartleby/mineshaft-half.pdf}{24mm}{Bartleby}\hfill
-\cell{../build/yellow-wallpaper/mineshaft-half.pdf}{24mm}{Wallpaper}\hfill\cell{../build/heart-of-darkness/mineshaft-half.pdf}{24mm}{Darkness}\hfill
-\cell{../build/pride-and-prejudice/mineshaft-half.pdf}{24mm}{Pride}\par\vspace{1mm}
+\noindent\cell{../../../build/the-trial/mineshaft-half.pdf}{24mm}{Trial}\hfill\cell{../../../build/bartleby/mineshaft-half.pdf}{24mm}{Bartleby}\hfill
+\cell{../../../build/yellow-wallpaper/mineshaft-half.pdf}{24mm}{Wallpaper}\hfill\cell{../../../build/heart-of-darkness/mineshaft-half.pdf}{24mm}{Darkness}\hfill
+\cell{../../../build/pride-and-prejudice/mineshaft-half.pdf}{24mm}{Pride}\par\vspace{1mm}
 \noindent\mono{every word scored}\par\vspace{2mm}
-\noindent\cell{../build/the-trial/mineshaft-r.pdf}{24mm}{Trial}\hfill\cell{../build/bartleby/mineshaft-r.pdf}{24mm}{Bartleby}\hfill
-\cell{../build/yellow-wallpaper/mineshaft-r.pdf}{24mm}{Wallpaper}\hfill\cell{../build/heart-of-darkness/mineshaft-r.pdf}{24mm}{Darkness}\hfill
-\cell{../build/pride-and-prejudice/mineshaft-r.pdf}{24mm}{Pride}\par\vspace{1mm}
+\noindent\cell{../../../build/the-trial/mineshaft-r.pdf}{24mm}{Trial}\hfill\cell{../../../build/bartleby/mineshaft-r.pdf}{24mm}{Bartleby}\hfill
+\cell{../../../build/yellow-wallpaper/mineshaft-r.pdf}{24mm}{Wallpaper}\hfill\cell{../../../build/heart-of-darkness/mineshaft-r.pdf}{24mm}{Darkness}\hfill
+\cell{../../../build/pride-and-prejudice/mineshaft-r.pdf}{24mm}{Pride}\par\vspace{1mm}
 \noindent\mono{without "like"}\par
 \zcap{Every book as a shaft: warm sentences tilt it up, cold ones down. Austen climbs either way; Conrad and
 Melville sink either way. Only \emph{The Trial} changes direction with one word. Below: \emph{The Trial}'s
 shaft under the three turning rules.}
 \vspace{2mm}
-\noindent\cell{../build/the-trial/variants/quarter-shaft.pdf}{38mm}{quarter}\hfill
-\cell{../build/the-trial/variants/graded-shaft.pdf}{38mm}{graded}\hfill
-\cell{../build/the-trial/variants/rolling-shaft.pdf}{38mm}{rolling}\par
+\noindent\cell{../../../build/the-trial/variants/quarter-shaft.pdf}{38mm}{quarter}\hfill
+\cell{../../../build/the-trial/variants/graded-shaft.pdf}{38mm}{graded}\hfill
+\cell{../../../build/the-trial/variants/rolling-shaft.pdf}{38mm}{rolling}\par
 }
 
 % =================================================================== 35
@@ -672,8 +672,8 @@ program in the repository below, from the texts, with nothing adjusted by hand.
 \end{multicols}
 \vspace{2mm}
 \noindent\mono{Index of places: The Trial}\par\vspace{1mm}
-\noindent\cell{../build/the-trial/cut-A.pdf}{29mm}{A}\hfill\cell{../build/the-trial/cut-B.pdf}{29mm}{B}\hfill\cell{../build/the-trial/cut-C.pdf}{29mm}{C}\hfill\cell{../build/the-trial/cut-D.pdf}{29mm}{D}\par\vspace{1.5mm}
-\noindent\cell{../build/the-trial/cut-E.pdf}{29mm}{E}\hfill\cell{../build/the-trial/cut-F.pdf}{29mm}{F}\hfill\cell{../build/the-trial/cut-G.pdf}{29mm}{G}\hfill\cell{../build/the-trial/cut-H.pdf}{29mm}{H}\par
+\noindent\cell{../../../build/the-trial/cut-A.pdf}{29mm}{A}\hfill\cell{../../../build/the-trial/cut-B.pdf}{29mm}{B}\hfill\cell{../../../build/the-trial/cut-C.pdf}{29mm}{C}\hfill\cell{../../../build/the-trial/cut-D.pdf}{29mm}{D}\par\vspace{1.5mm}
+\noindent\cell{../../../build/the-trial/cut-E.pdf}{29mm}{E}\hfill\cell{../../../build/the-trial/cut-F.pdf}{29mm}{F}\hfill\cell{../../../build/the-trial/cut-G.pdf}{29mm}{G}\hfill\cell{../../../build/the-trial/cut-H.pdf}{29mm}{H}\par
 }
 
 % =================================================================== 39 colophon
@@ -682,7 +682,7 @@ program in the repository below, from the texts, with nothing adjusted by hand.
 \noindent\cell{\cdir sky-the-trial.pdf}{\textwidth}{The Trial, its sky}\par\vspace{3mm}
 \noindent\cell{\cdir tide-the-trial.pdf}{\textwidth}{The Trial, its talk}\par\vspace{4mm}
 {\monofont\fontsize{5.8}{8.4}\selectfont
-LABYRINTHOGRAPHY / ZINE 01\\
+LABYRINTHOGRAPHY / ISSUE 00 (PILOT)\\
 SET IN EB GARAMOND AND IBM PLEX MONO. PRINTED IN BLACK ONLY. A5, SADDLE-STITCHED.\\
 CODE: GITHUB.COM/SLOEV/TYPOGRAPHY\_MAZE\\[2mm]
 THE TRIAL IS QUOTED AND DRAWN FROM THE TRANSLATION BY DAVID WYLLIE, PROJECT GUTENBERG EBOOK 7849,\\
@@ -691,7 +691,7 @@ AND PRIDE AND PREJUDICE ARE IN THE PUBLIC DOMAIN. AFINN-165 UNDER THE OPEN DATAB
 }
 
 % =================================================================== 40 back cover
-\noindent\mono{Labyrinthography}\hfill\mono{zine 01}\par
+\noindent\mono{Labyrinthography}\hfill\mono{issue 00, pilot}\par
 \vfill
 \begin{center}\vocabdisc{\cdir vocab-the-trial.png}{124mm}\end{center}
 \vfill

@@ -1,4 +1,4 @@
-% Imposition of issue1.pdf (32 A5 pages) onto four A3 sheets, printed double-sided.
+% Imposition of issue-01.pdf (32 A5 pages) onto four A3 sheets, printed double-sided.
 % Each A3 side (297 x 420 mm, portrait) holds two A4-landscape spreads, one above the other.
 % Print duplex, flip on LONG edge, 100 % (no "fit to page"). Cut each sheet across the
 % middle (ticks at 210 mm): eight A4 sheets. Nest them in order (sheet 1 top half outermost,
@@ -9,10 +9,10 @@
 \usepackage{graphicx}
 \usepackage{tikz}
 \usepackage{fontspec}
-\newfontfamily\monofont{IBMPlexMono}[Path=../cache/fonts/, Extension=.ttf, UprightFont=*-Regular]
+\newfontfamily\monofont{IBMPlexMono}[Extension=.ttf, UprightFont=*-Regular]
 \pagestyle{empty}
 \setlength\parindent{0pt}
-\newcommand\zp[1]{\includegraphics[page=#1,width=148.5mm,height=210mm]{issue1.pdf}}
+\newcommand\zp[1]{\includegraphics[page=#1,width=148.5mm,height=210mm]{issue-01.pdf}}
 % #1 #2 top spread (left|right), #3 #4 bottom spread, #5 label, #6 =1 for sewing guides
 \newcommand\side[6]{%
 \begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]

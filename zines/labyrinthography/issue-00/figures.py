@@ -1,6 +1,6 @@
 """Figures that only the zine needs.
 
-    python3 zine/figures.py        (from the repository root, after `make`)
+    python3 zines/labyrinthography/issue-00/figures.py        (from the repository root, after `make`)
 
 For every book: a full-page maze, the graded and rolling walks (plan), and a
 standing-letters view from above. For The Trial also the 'how it works' walk.
@@ -11,12 +11,12 @@ import sys
 import numpy as np
 import yaml
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, ROOT)
 from labyrinth import draw, letters, sentiment, variants, walk     # noqa: E402
 from labyrinth.build import load_book                              # noqa: E402
 
-OUT = os.path.join(ROOT, "build", "zine")
+OUT = os.path.join(ROOT, "build", "zines", "labyrinthography", "issue-00")
 os.makedirs(OUT, exist_ok=True)
 SLUGS = ["the-trial", "bartleby", "yellow-wallpaper", "heart-of-darkness", "pride-and-prejudice"]
 only = sys.argv[1:] or SLUGS

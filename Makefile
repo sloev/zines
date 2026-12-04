@@ -16,31 +16,43 @@ build/compare/numbers.tex: $(NUMBERS) labyrinth/*.py
 book/main.pdf: $(NUMBERS) build/the-trial/variants/numbers.tex build/compare/numbers.tex book/*.tex book/labyrinth.sty
 	cd book && latexmk -lualatex -interaction=nonstopmode -halt-on-error main.tex
 
-zine: zine/zine.pdf zine/zine-print.pdf
-
-build/zine/first-steps.tex: zine/figures.py books/the-trial.yaml labyrinth/*.py
-	python3 zine/figures.py
-
-zine/zine.pdf: zine/zine.tex build/zine/first-steps.tex build/compare/numbers.tex build/the-trial/numbers.tex
-	cd zine && latexmk -lualatex -interaction=nonstopmode -halt-on-error zine.tex
-
-zine/zine-print.pdf: zine/zine.pdf zine/zine-print.tex
-	cd zine && latexmk -lualatex -interaction=nonstopmode -halt-on-error zine-print.tex
-
 clean:
 	rm -rf build
 	cd book && latexmk -C
 
-.PHONY: all clean zine issue1
+.PHONY: all clean zines labyrinthography-00 labyrinthography-01
 
-# Labyrinthography, Issue #1: 32 A5 pages imposed on four A3 sheets (duplex, flip on long edge)
-issue1: issue1/issue1.pdf issue1/issue1-A3.pdf
 
-build/issue1/first-steps.tex: issue1/figures.py labyrinth/*.py
-	python3 issue1/figures.py letters
+# ---------------------------------------------------------------- zines
+# zines/<zine>/issue-NN/ holds one issue: its figures.py, its .tex sources and the PDFs.
+# Generated figures go to build/zines/<zine>/issue-NN/.
+L := zines/labyrinthography
+LB := build/zines/labyrinthography
+export OSFONTDIR := $(CURDIR)/cache/fonts
+LATEX := latexmk -lualatex -interaction=nonstopmode -halt-on-error
 
-issue1/issue1.pdf: issue1/issue1.tex build/issue1/first-steps.tex build/compare/numbers.tex build/the-trial/numbers.tex
-	cd issue1 && latexmk -lualatex -interaction=nonstopmode -halt-on-error issue1.tex
+zines: labyrinthography-00 labyrinthography-01
 
-issue1/issue1-A3.pdf: issue1/issue1-A3.tex issue1/issue1.pdf
-	cd issue1 && lualatex -interaction=nonstopmode issue1-A3.tex && lualatex -interaction=nonstopmode issue1-A3.tex
+# Labyrinthography, issue 00 (pilot): 48 A5 pages, imposed on A4
+labyrinthography-00: $(L)/issue-00/issue-00.pdf $(L)/issue-00/issue-00-print.pdf
+
+$(LB)/issue-00/first-steps.tex: $(L)/issue-00/figures.py books/the-trial.yaml labyrinth/*.py
+	python3 $(L)/issue-00/figures.py
+
+$(L)/issue-00/issue-00.pdf: $(L)/issue-00/issue-00.tex $(LB)/issue-00/first-steps.tex build/compare/numbers.tex build/the-trial/numbers.tex
+	cd $(L)/issue-00 && $(LATEX) issue-00.tex
+
+$(L)/issue-00/issue-00-print.pdf: $(L)/issue-00/issue-00.pdf $(L)/issue-00/issue-00-print.tex
+	cd $(L)/issue-00 && $(LATEX) issue-00-print.tex
+
+# Labyrinthography, issue 01: 32 A5 pages, imposed on four A3 sheets (duplex, flip on long edge)
+labyrinthography-01: $(L)/issue-01/issue-01.pdf $(L)/issue-01/issue-01-A3.pdf
+
+$(LB)/issue-01/first-steps.tex: $(L)/issue-01/figures.py $(LB)/issue-00/first-steps.tex labyrinth/*.py
+	python3 $(L)/issue-01/figures.py letters
+
+$(L)/issue-01/issue-01.pdf: $(L)/issue-01/issue-01.tex $(LB)/issue-01/first-steps.tex build/compare/numbers.tex build/the-trial/numbers.tex
+	cd $(L)/issue-01 && $(LATEX) issue-01.tex
+
+$(L)/issue-01/issue-01-A3.pdf: $(L)/issue-01/issue-01-A3.tex $(L)/issue-01/issue-01.pdf
+	cd $(L)/issue-01 && lualatex -interaction=nonstopmode issue-01-A3.tex && lualatex -interaction=nonstopmode issue-01-A3.tex
