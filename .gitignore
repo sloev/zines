@@ -1,16 +1,17 @@
-*.pyc
+# Python
 __pycache__/
-book/*.aux
-book/*.fdb_latexmk
-book/*.fls
-book/*.log
-book/*.out
-book/*.toc
-build-*.log
-build/
-cache/
+*.pyc
+
+# Each zine's code/ folder: generated figures, downloaded texts and fonts,
+# and working copies of issue PDFs (the published ones live in issues/<issue>/)
+zines/*/code/build/
+zines/*/code/cache/
+zines/*/code/*.pdf
+
+# LaTeX by-products, anywhere under zines/
 zines/**/*.aux
 zines/**/*.fdb_latexmk
 zines/**/*.fls
 zines/**/*.log
 zines/**/*.out
+zines/**/*.toc

@@ -23,7 +23,7 @@ from . import analysis as A
 from . import draw, sentiment, text, walk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# A5 page, text block in mm (see book/labyrinth.sty)
+# A5 page, text block in mm (see essay-book/labyrinth.sty)
 TEXT_W, TEXT_H = 120.0, 177.0
 MAZE_H = 170.0     # the full-page maze, leaving room so the page never overflows
 
