@@ -1,0 +1,10 @@
+slug: jekyll-and-hyde
+gutenberg: 43
+title: Strange Case of Dr Jekyll and Mr Hyde
+author: Robert Louis Stevenson
+year: 1886
+chapter_pattern: "^(STORY OF THE DOOR|SEARCH FOR MR\\. HYDE|DR\\. JEKYLL WAS QUITE AT EASE|THE CAREW MURDER CASE|INCIDENT OF THE LETTER|INCIDENT OF DR\\. LANYON|INCIDENT AT THE WINDOW|THE LAST NIGHT|DR\\. LANYON’S NARRATIVE|HENRY JEKYLL’S FULL STATEMENT OF THE CASE)$"
+skip_until: "^STORY OF THE DOOR$"
+shuffles: 200
+seed: 7
+robustness_drop: [like]

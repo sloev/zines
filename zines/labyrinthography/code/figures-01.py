@@ -1,7 +1,7 @@
 """Figures for Labyrinthography, Issue #1 (32 A5 pages), each drawn at its printed size
 so that no line is thinner than about 0.1 mm (the shafts taper to 0.1 mm in the distance).
 
-    python3 figures-01.py          (after `make` and `python3 figures-00.py`)
+    python3 figures-01.py          (after `make engine`)
     python3 figures-01.py letters  (also re-render the standing letters, slow)
 """
 import os
@@ -98,12 +98,15 @@ for slug, book in books.items():
     instruments.light_meter(book, o(f"light-{slug}.png"), wmm=LIVE_W, hmm=7)
     print("issue-01:", slug, flush=True)
 
-# standing letters: readable text comes only from the public-domain books
-for slug in ("bartleby", "yellow-wallpaper", "heart-of-darkness", "pride-and-prejudice"):
-    src = os.path.join(ROOT, "build", "issue-00", f"letters-{slug}.png")
-    im = Image.open(src)
-    w, h = im.size
-    im.crop(((w - h) // 2, 0, (w - h) // 2 + h, h)).save(os.path.join(OUT, f"letters-sq-{slug}.png"))
+# standing letters (right angles, from above) for three more public-domain books
+for slug in ("bartleby", "yellow-wallpaper", "heart-of-darkness"):
+    dst = os.path.join(OUT, f"letters-{slug}.png")
+    if os.path.exists(dst) and "letters" not in sys.argv[1:]:
+        continue
+    p = variants.build(books[slug], "quarter")
+    ps = p.with_lengths(letters.set_widths(p.text))
+    letters.render(ps, dst, "high", W=1800, H=1200, scene_radius=60, width_in=128 / 25.4)
+    print("letters:", slug, flush=True)
 
 if "letters" in sys.argv[1:]:
     book = books["pride-and-prejudice"]

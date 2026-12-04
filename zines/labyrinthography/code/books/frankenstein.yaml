@@ -1,0 +1,10 @@
+slug: frankenstein
+gutenberg: 84
+title: Frankenstein
+author: Mary Shelley
+year: 1818
+chapter_pattern: "^(Letter|Chapter) \\d+$"
+skip_until: "^Letter 1$"
+shuffles: 200
+seed: 7
+robustness_drop: [like]

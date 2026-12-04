@@ -1,8 +1,8 @@
 """Compare the books: vocabulary maps, drawings side by side, and the numbers.
 
-    python3 -m labyrinth.compare books/*.yaml      (after labyrinth.build for each)
+    python3 -m labyrinth.compare [--out NAME] books/a.yaml books/b.yaml ...   (after labyrinth.build for each)
 
-Writes build/compare/:
+Writes build/NAME/ (default build/compare/):
     vocab-<slug>.png        the vocabulary map of each book
     shape-<slug>.pdf        each drawing fitted to the same frame (shape)
     scale-<slug>.pdf        each drawing at one common scale (size)
@@ -19,8 +19,8 @@ from . import draw, instruments, sentiment, vocab, walk
 from .build import ROOT, Numbers, fmt, load_book, tex_escape
 
 
-def main(paths):
-    out = os.path.join(ROOT, "build", "compare")
+def main(paths, name="compare"):
+    out = os.path.join(ROOT, "build", name)
     os.makedirs(out, exist_ok=True)
     N = Numbers()
     books = []
@@ -121,4 +121,8 @@ def main(paths):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    args = sys.argv[1:]
+    name = "compare"
+    if args[:1] == ["--out"]:
+        name, args = args[1], args[2:]
+    main(args, name)

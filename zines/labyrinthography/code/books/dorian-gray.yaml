@@ -1,0 +1,10 @@
+slug: dorian-gray
+gutenberg: 174
+title: The Picture of Dorian Gray
+author: Oscar Wilde
+year: 1890
+chapter_pattern: "^CHAPTER [IVXLC]+\\.$"
+skip_until: "^CHAPTER I\\.$"
+shuffles: 200
+seed: 7
+robustness_drop: [like]

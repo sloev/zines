@@ -1,0 +1,11 @@
+slug: turn-of-the-screw
+gutenberg: 209
+title: The Turn of the Screw
+author: Henry James
+year: 1898
+chapter_pattern: "^[IVXL]+$"
+skip_until: "^The story had held us"
+first_chapter: "Prologue"
+shuffles: 200
+seed: 7
+robustness_drop: [like]

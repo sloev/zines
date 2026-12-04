@@ -1,0 +1,47 @@
+% Imposition of issue-02.pdf (32 A5 pages) onto four A3 sheets, printed double-sided.
+% Each A3 side (297 x 420 mm, portrait) holds two A4-landscape spreads, one above the other.
+% Print duplex, flip on LONG edge, 100 % (no "fit to page"). Cut each sheet across the
+% middle (ticks at 210 mm): eight A4 sheets. Nest them in order (sheet 1 top half outermost,
+% sheet 4 bottom half innermost), fold, and pamphlet-stitch through the three rings on 16|17.
+% Generated page pairs: front = outer pairs, back = inner pairs.
+\documentclass{article}
+\usepackage[paperwidth=297mm,paperheight=420mm,margin=0mm]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fontspec}
+\newfontfamily\monofont{IBMPlexMono}[Extension=.ttf, UprightFont=*-Regular]
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\newcommand\zp[1]{\includegraphics[page=#1,width=148.5mm,height=210mm]{issue-02.pdf}}
+% #1 #2 top spread (left|right), #3 #4 bottom spread, #5 label, #6 =1 for sewing guides
+\newcommand\side[6]{%
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]
+  \node[anchor=north west,inner sep=0] at (0,0)     {\zp{#1}};
+  \node[anchor=north west,inner sep=0] at (148.5,0) {\zp{#2}};
+  \node[anchor=north west,inner sep=0] at (0,210)   {\zp{#3}};
+  \node[anchor=north west,inner sep=0] at (148.5,210){\zp{#4}};
+  \begin{scope}[line width=0.15mm]
+    % cut ticks across the middle, at both edges
+    \draw (0,210) -- (6,210);  \draw (291,210) -- (297,210);
+    % fold ticks on the spine of each spread, top and bottom of each half
+    \foreach \y in {0,204,216,414} \draw (148.5,\y) -- (148.5,\y+4);
+    % hairline crosses where the cut meets the fold
+    \draw (145.5,210) -- (151.5,210);
+  \end{scope}
+  \ifnum#6=1
+    % sewing guides on the centre spread: middle hole at the vertical centre, others 25 mm from the edges
+    \foreach \y in {235,315,395} \draw[line width=0.1mm] (148.5,\y) circle (0.6);
+  \fi
+  % (#5: sheet name, kept out of print so it never lands on a page)
+\end{tikzpicture}\null\newpage}
+
+\begin{document}
+\side{32}{1}{30}{3}{SHEET 1 FRONT}{0}
+\side{2}{31}{4}{29}{SHEET 1 BACK}{0}
+\side{28}{5}{26}{7}{SHEET 2 FRONT}{0}
+\side{6}{27}{8}{25}{SHEET 2 BACK}{0}
+\side{24}{9}{22}{11}{SHEET 3 FRONT}{0}
+\side{10}{23}{12}{21}{SHEET 3 BACK}{0}
+\side{20}{13}{18}{15}{SHEET 4 FRONT}{0}
+\side{14}{19}{16}{17}{SHEET 4 BACK}{1}
+\end{document}

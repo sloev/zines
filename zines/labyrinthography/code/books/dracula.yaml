@@ -1,0 +1,11 @@
+slug: dracula
+gutenberg: 345
+title: Dracula
+author: Bram Stoker
+year: 1897
+chapter_pattern: "^CHAPTER [IVXLC]+$"
+skip_until: "^CHAPTER I$"
+stop_at: "^\\s*THE END\\s*$"
+shuffles: 200
+seed: 7
+robustness_drop: [like]

@@ -1,0 +1,367 @@
+% LABYRINTHOGRAPHY, ISSUE #2: five Gothic doubles. 32 A5 pages (148.5 x 210 mm) in reading order.
+% The layout is chosen by the analysis (figures-02.py writes build/issue-02/layout.tex and
+% instruments.tex): which book is featured, the order of the books, the order of the instrument
+% pages and which book leads each one. Imposed onto four A3 sheets by issue-02-A3.tex.
+% Build: make issue-02 (from code/)
+\documentclass[9pt,twoside]{memoir}
+\setstocksize{210mm}{148.5mm}
+\settrimmedsize{\stockheight}{\stockwidth}{*}
+\setlrmarginsandblock{15mm}{12mm}{*}      % spine 15 mm, outer 12 mm
+\setulmarginsandblock{12mm}{12mm}{*}
+\setheadfoot{0mm}{6mm}
+\checkandfixthelayout
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular,
+  ItalicFont=*-Italic, BoldFont=*-SemiBold, Numbers=OldStyle]
+\newfontfamily\figfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular,
+  ItalicFont=*-Italic, BoldFont=*-SemiBold, Numbers={Lining,Monospaced}]
+\newfontfamily\monofont{IBMPlexMono}[Extension=.ttf, UprightFont=*-Regular,
+  BoldFont=*-Medium, LetterSpace=4]
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{multicol}
+\setlength\columnsep{5mm}
+\setlength\parindent{0pt}
+\setlength\parskip{0.35em}
+\raggedright
+\pagestyle{empty}
+\newcommand\lab[1]{\csname lab@#1\endcsname}
+\input{build/compare-02/numbers.tex}
+\input{build/issue-02/layout.tex}          % the featured book's numbers, and the choices
+\input{build/issue-02/pano-cap.tex}
+\newcommand\idir{build/issue-02/}
+\newcommand\cdir{build/compare-02/}
+\newcommand\fdir{build/\feat/}
+% ---- page grammar
+\newcommand\mono[1]{{\monofont\fontsize{5.8}{7.2}\selectfont\MakeUppercase{#1}}}
+\newcommand\folio{\vfill\noindent\makebox[\textwidth][\ifodd\value{page}r\else l\fi]{\mono{\thepage}}}
+\newcommand\kicker[1]{\noindent\mono{#1}\par\vspace{2mm}}
+\newcommand\zpage[2]{\kicker{#1}#2\folio\newpage}
+\newcommand\zcap[1]{\par\vspace{1.8mm}{\fontsize{8.4}{10.5}\selectfont #1}\par}
+\newcommand\body{\fontsize{8.2}{10.3}\selectfont}
+\newcommand\full[2][150mm]{\noindent\includegraphics[width=\textwidth,height=#1,keepaspectratio]{#2}}
+\newcommand\cell[3]{\begin{minipage}[t]{#2}\centering\includegraphics[width=#2,height=48mm,keepaspectratio]{#1}\\[0.7mm]\mono{#3}\end{minipage}}
+\newcommand\fcell[3]{\begin{minipage}[t]{#2}\centering\includegraphics[width=#2]{#1}\\[0.7mm]\mono{#3}\end{minipage}}
+\newcommand\textcell[1]{\begin{minipage}[t]{58mm}\vspace{1mm}{\fontsize{8.4}{10.5}\selectfont #1\par}\end{minipage}}
+\newcommand\vocabdisc[2]{\begin{tikzpicture}
+  \node[inner sep=0pt] (vd) {\includegraphics[width=#2]{#1}};
+  \draw[line width=0.3pt] (vd.center) circle ({\lab{vocab-rim}*#2});\end{tikzpicture}}
+\newcommand\disc[3]{\begin{minipage}[t]{#2}\centering\vocabdisc{#1}{#2}\\[0.7mm]\mono{#3}\end{minipage}}
+% the five books, always in the order of their lean, coldest first (A ... E)
+\newcommand\fivegrid[2]{%
+  \noindent\cell{\idir #1\bookA.pdf}{58mm}{\shortA}\hfill\cell{\idir #1\bookB.pdf}{58mm}{\shortB}\par\vspace{2mm}
+  \noindent\cell{\idir #1\bookC.pdf}{58mm}{\shortC}\hfill\cell{\idir #1\bookD.pdf}{58mm}{\shortD}\par\vspace{2mm}
+  \noindent\cell{\idir #1\bookE.pdf}{58mm}{\shortE}\hfill\textcell{#2}\par}
+\newcommand\five{\mono{\shortA}&\mono{\shortB}&\mono{\shortC}&\mono{\shortD}&\mono{\shortE}}
+\newcommand\hd[1]{\parbox[b]{15mm}{\raggedleft\hyphenpenalty=10000\fontsize{7.4}{8.4}\selectfont\emph{#1}}}
+\newcommand\fivehead{\hd{\shortA}&\hd{\shortB}&\hd{\shortC}&\hd{\shortD}&\hd{\shortE}}
+\newcommand\row[2]{#1 & \lab{c-\bookA-#2} & \lab{c-\bookB-#2} & \lab{c-\bookC-#2} & \lab{c-\bookD-#2} & \lab{c-\bookE-#2}\\}
+\newcommand\issue{Issue \#2}
+\newcommand\lblhead[1]{\MakeUppercase{#1}}
+\newcommand\lblletter[1]{#1}
+\tikzset{mazelabel/.style={inner sep=0pt, font=\monofont\fontsize{5.4}{6.6}\selectfont}}
+\newcommand\labelledfigure[2]{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[anchor=north west, inner sep=0pt] at (0,0) {\includegraphics{#1}}; \input{#2}\end{tikzpicture}}
+
+\begin{document}
+
+% ============================================================ 1 cover: the featured book
+\noindent\mono{Labyrinthography}\hfill\mono{\issue}\par\vspace{3mm}
+\full[166mm]{\idir feat-right.pdf}
+\vfill
+\noindent\mono{Five Gothic doubles, walked}\hfill\mono{\featShort}
+\newpage
+
+% ============================================================ 2 how to read, and how this issue was laid out
+\zpage{Five Gothic doubles}{%
+{\fontsize{13}{17}\selectfont Read a novel one sentence at a time, and walk.\par}
+\vspace{1mm}
+\begin{multicols}{2}\body
+Every sentence is a straight line, as long as it has words. Before each line, turn: left if the sentence is warm,
+right if it is cold, straight on if it is plain. Feeling is counted with a published list of some 3,400 English
+words scored from $-5$ to $+5$; names are not counted.
+
+The five books of this issue are nineteenth-century stories of a self split in two: a maker and his creature, a
+doctor and his other face, a man and his portrait, the living and the undead, a governess and the ghosts only she
+may see.
+\end{multicols}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,line width=0.9pt,line cap=round,font=\monofont\fontsize{5.8}{7}\selectfont]
+  \draw (0,0) -- (24,0); \fill (0,0) circle (1);
+  \draw (24,0) -- (24,9); \node[anchor=south] at (24,9.6) {WARM: LEFT};
+  \draw (24,0) -- (24,-9); \node[anchor=north] at (24,-9.6) {COLD: RIGHT};
+  \draw (24,0) -- (48,0); \node[anchor=west] at (49,0) {PLAIN: STRAIGHT};
+  \node[anchor=north] at (11,-1.5) {ONE SENTENCE};
+\end{tikzpicture}
+\end{center}
+\begin{center}\fontsize{7.6}{9.4}\selectfont\setlength\tabcolsep{3.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \fivehead\\
+\midrule
+\row{year}{year}
+\row{sentences}{sentences}
+\row{words}{words}
+\row{warm \%}{left}
+\row{cold \%}{right}
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{1mm}
+\noindent\mono{This issue was laid out by its numbers}\par\vspace{0.5mm}
+{\fontsize{8}{10}\selectfont
+\textsc{Order.} Wherever the five appear together they stand by their lean, coldest first: \coldShort\ to
+\warmShort.\par
+\textsc{Featured.} The book whose moods linger most against two hundred shuffles of its own sentences gets the
+first pages: \featShort\ ($z = \featZ$; next, \secondShort, $\secondZ$).\par
+\textsc{Instruments.} Each instrument page is led by its most extreme book, drawn large; the others follow in rank.
+The pages come in order of how much the five differ, from \firstInstr\ to \lastInstr.\par
+\textsc{Centre.} All five walks at one scale, from \smallShort\ to \largeShort.\par
+\textsc{Back.} The vocabulary of the richest vocabulary, \richShort.\par}
+}
+
+% ============================================================ 3 first steps
+\zpage{\featTitle, \featAuthor, \featYear: the first steps}{%
+\vspace*{4mm}
+\begin{center}\input{\idir first-steps.tex}\end{center}
+\vspace{6mm}
+{\fontsize{8.4}{10.6}\selectfont
+\newcommand\step[3]{\noindent\makebox[5mm][l]{\monofont\fontsize{7}{8}\selectfont #1}\makebox[17mm][l]{\mono{#2}}%
+\parbox[t]{98mm}{\raggedright #3}\par\vspace{1.2mm}}
+\input{\idir first-steps-list.tex}}
+\zcap{Seven sentences of \featShort, from \chname{\stepsCh}, walked large enough to read: the numbers on the drawing
+are the sentences below. Each is a line as long as its words, and the turn before it is what the word list heard
+in it.}
+}
+
+% ============================================================ 4 the labelled maze
+\kicker{\featShort: all \lab{sentences} sentences, with the places a program found}
+\noindent\scalebox{0.93}{\labelledfigure{\fdir maze.pdf}{\fdir maze-labels.tex}}\par
+\zcap{Knots are where the path crosses itself most; the hub, the sentence crossed most often; the return, two
+sentences far apart that cross; the coil, the tightest spiral; the darkest, the coldest thirty sentences in a row;
+the corridor, the longest plain run.}
+\folio\newpage
+
+% ============================================================ 5 linger
+\zpage{Feelings that linger}{%
+{\fontsize{13}{17}\selectfont After a cold sentence, \featShort\ writes another cold one \lab{pp-R}\,\% of the
+time. Shuffled, \lab{base-R}\,\%.\par}
+\vspace{2mm}
+\begin{center}\fontsize{8.4}{10.5}\selectfont\setlength\tabcolsep{7pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\mono{first / next} & \mono{left} & \mono{straight} & \mono{right}\\
+\midrule
+\mono{left} & \lab{tr-LL} / \lab{te-LL} & \lab{tr-LS} / \lab{te-LS} & \lab{tr-LR} / \lab{te-LR}\\
+\mono{straight} & \lab{tr-SL} / \lab{te-SL} & \lab{tr-SS} / \lab{te-SS} & \lab{tr-SR} / \lab{te-SR}\\
+\mono{right} & \lab{tr-RL} / \lab{te-RL} & \lab{tr-RS} / \lab{te-RS} & \lab{tr-RR} / \lab{te-RR}\\
+\bottomrule
+\end{tabular}\\[1mm]
+\mono{pairs of consecutive sentences: in the novel / in two hundred shuffles}
+\end{center}
+\vspace{1mm}
+\noindent\includegraphics[width=\textwidth,height=88mm,keepaspectratio]{\fdir zoom-A.pdf}\par
+\zcap{Shuffle the sentences like cards, two hundred times: same sentences, same feelings, only the order lost.
+\warmLinger\ (\lab{pp-L}\,\% against \lab{base-L}\,\%). Of the five books, \featShort's moods stand furthest from chance.
+Above, Knot~I enlarged: \lab{knotA-legend}.}
+}
+
+% ============================================================ 6 where and when
+\zpage{\featShort: where and when}{%
+\begin{center}\input{\idir when.tex}\end{center}
+\vspace{4mm}
+\noindent\mono{crossings per sentence, section by section}\par\vspace{2mm}
+\begin{center}\input{\idir chx.tex}\end{center}
+\zcap{The book as a line, its sections ticked off along it. The darkest passage falls in \chname{\evDarkest}, the
+coil in \chname{\evCoil}, the corridor in \chname{\evCorridor}, the hub in \chname{\evHub}. Per sentence the most
+tangled section is \chname{\mostX} (\mostXv\ crossings each), the most open \chname{\leastX} (\leastXv).}
+}
+
+% ============================================================ 7 close-up
+\zpage{Close-up: the sentence crossed most often}{%
+\noindent\includegraphics[width=\textwidth,height=135mm,keepaspectratio]{\fdir cut-C.pdf}\par
+\zcap{A magnified window on \featShort; the sentences are the path. Running through the centre is the sentence
+that more others cross than any in the book (\lab{hub-n}), from \chname{\lab{hub-ch}}: ``\lab{hub-quote}''}
+}
+
+% ============================================================ 8 shaft
+\zpage{\featShort\ as a shaft}{%
+\noindent\hspace*{\fill}\fcell{\idir feat-shaft.pdf}{52mm}{every word}\hspace{8mm}\fcell{\idir feat-shaftr.pdf}{52mm}{without ``like''}\hspace*{\fill}\par
+\vspace{2mm}
+\noindent\fcell{\idir feat-shaft-quarter.pdf}{36mm}{right angles}\hfill\fcell{\idir feat-shaft-graded.pdf}{36mm}{graded}\hfill
+\fcell{\idir feat-shaft-rolling.pdf}{36mm}{rolling}\par
+\zcap{Build the walk in three dimensions: warm sentences tilt it up, cold ones down. Scored as the list says,
+\featShort\ \shaftWord; with \emph{like} left out, a comparison rather than a feeling, it \shaftWordR. Below, the
+shaft under the three turning rules.}
+}
+
+% ============================================================ 9 standing among the letters
+\zpage{Standing among the sentences: \featShort}{%
+\noindent\includegraphics[width=\textwidth]{\idir letters-\feat.png}\par\vspace{2mm}
+\noindent\includegraphics[width=\textwidth]{\idir letters-feat-graded.png}\par
+\zcap{The busiest junction of \featShort, from above. Every sentence stands on its line as flat black letters; where
+the walk crosses itself, sentences pass through each other. Above in right angles; below in graded angles, each
+sentence turning only as far as it feels.}
+}
+
+% ============================================================ 10 shapes
+\zpage{Five books, each in its own frame}{%
+\fivegrid{shape-}{Each walk fills its frame, so only the shape compares. Coldest lean first: \shortA,
+\lab{c-\bookA-left}\,\% warm and \lab{c-\bookA-right}\,\% cold; warmest last, \shortE, \lab{c-\bookE-left} and
+\lab{c-\bookE-right}.}
+}
+
+% ============================================================ 11 shafts and the lean
+\zpage{Five shafts}{%
+\noindent\fcell{\idir shaft-\bookA.pdf}{22mm}{\shortA}\hfill\fcell{\idir shaft-\bookB.pdf}{22mm}{\shortB}\hfill
+\fcell{\idir shaft-\bookC.pdf}{22mm}{\shortC}\hfill\fcell{\idir shaft-\bookD.pdf}{22mm}{\shortD}\hfill
+\fcell{\idir shaft-\bookE.pdf}{22mm}{\shortE}\par\vspace{1mm}
+\noindent\mono{every word scored}\par\vspace{4mm}
+\noindent\fcell{\idir shaftr-\bookA.pdf}{22mm}{\shortA}\hfill\fcell{\idir shaftr-\bookB.pdf}{22mm}{\shortB}\hfill
+\fcell{\idir shaftr-\bookC.pdf}{22mm}{\shortC}\hfill\fcell{\idir shaftr-\bookD.pdf}{22mm}{\shortD}\hfill
+\fcell{\idir shaftr-\bookE.pdf}{22mm}{\shortE}\par\vspace{1mm}
+\noindent\mono{without ``like''}\par\vspace{3mm}
+\begin{center}\fontsize{7.6}{9.4}\selectfont\setlength\tabcolsep{3.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \fivehead\\
+\midrule
+\row{lean, warm $-$ cold}{net}
+\row{\quad without \emph{like}}{net-r}
+\row{words a sentence}{stride}
+\row{crossings a sentence}{crossings}
+\bottomrule
+\end{tabular}
+\end{center}
+\zcap{Every book as a shaft, warm sentences tilting it up and cold ones down, in the order of their lean.}
+}
+
+% ============================================================ 12, 13 among the letters
+\zpage{Among the letters}{%
+\input{\idir letters-a.tex}
+}
+\zpage{Among the letters}{%
+\input{\idir letters-b.tex}
+}
+
+% ============================================================ 14
+\zpage{Five books in right angles}{%
+\fivegrid{right-}{Every feeling turns a right angle: warm left, cold right, plain straight on. Every crossing is
+exact.}
+}
+
+% ============================================================ 15
+\zpage{The same five in graded angles}{%
+\fivegrid{graded-}{Each sentence turns only as far as it feels, from a slight lean to almost a right angle. The
+mazes become coastlines.}
+}
+
+% ============================================================ 16 | 17 the centre spread: one scale
+\kicker{Five books at one scale}
+\vfill
+\noindent\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics{\idir pano-left.pdf}};
+  \input{\idir pano-left.tex}
+\end{tikzpicture}
+\vfill
+\zcap{\panoCapL}
+\folio\newpage
+\kicker{\null}
+\vfill
+\noindent\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics{\idir pano-right.pdf}};
+  \input{\idir pano-right.tex}
+\end{tikzpicture}
+\vfill
+\zcap{\panoCapR}
+\folio\newpage
+
+% ============================================================ 18
+\zpage{The same five in rolling curves}{%
+\fivegrid{rolling-}{Walked word by word, the heading bending at every word by the mood of the last twelve. No
+corners, only curves.}
+}
+
+% ============================================================ 19 - 28 the instruments, in order of contrast
+\input{\idir instruments.tex}
+
+% ============================================================ 29 who resembles whom
+\zpage{Who resembles whom}{%
+\vspace*{14mm}
+\begin{center}\input{\idir resemble.tex}\end{center}
+\vspace{3mm}
+\zcap{Thirteen measures side by side (\input{\idir measures.tex}), each scaled so that no one measure outweighs the
+others. The larger the dot, the closer two books stand. Nearest: \nearA\ and \nearB. Furthest apart: \farA\ and
+\farB.}
+}
+
+% ============================================================ 30 atlas
+\zpage{Atlas: every book, every way of walking}{%
+\newcommand\arow[2]{\noindent\parbox[b]{16mm}{\raggedright\mono{#2}\par\vspace{10mm}}\hfill\includegraphics[width=24mm]{\idir atlas-right-#1.pdf}\hfill
+  \includegraphics[width=24mm]{\idir atlas-graded-#1.pdf}\hfill\includegraphics[width=24mm]{\idir atlas-rolling-#1.pdf}\hfill
+  \includegraphics[width=24mm,height=24mm,keepaspectratio]{\idir pron-#1.pdf}\par\vspace{3mm}}
+\noindent\makebox[16mm]{}\hfill\makebox[24mm]{\mono{right}}\hfill\makebox[24mm]{\mono{graded}}\hfill\makebox[24mm]{\mono{rolling}}\hfill\makebox[24mm]{\mono{pronouns}}\par\vspace{2mm}
+\arow{\bookA}{\shortA}
+\arow{\bookB}{\shortB}
+\arow{\bookC}{\shortC}
+\arow{\bookD}{\shortD}
+\arow{\bookE}{\shortE}
+}
+
+% ============================================================ 31 numbers, method, colophon
+\zpage{The numbers, and how they were made}{%
+\begin{center}\fontsize{7.2}{8.8}\selectfont\setlength\tabcolsep{3.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \fivehead\\
+\midrule
+\row{words per clause}{clause}
+\row{moods linger ($z$)}{z-recoil}
+\row{predictable turns ($z$)}{z-entropy_h2}
+\row{words in any 6,000}{types-6k}
+\row{letters a word}{wordlen}
+\row{spoken \%}{speech}
+\row{questions \%}{questions}
+\row{exclamations \%}{exclaim}
+\row{night \% of times}{night}
+\row{\emph{I} \% of pronouns}{pr-I}
+\row{\% clauses of 20+ words}{longbreath}
+\row{\% far echoes}{echo-far}
+\row{most present name \%}{lead-share}
+\row{light words}{light}
+\row{dark words}{dark}
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{multicols}{2}\fontsize{7.3}{9}\selectfont
+\textsc{Texts.} Project Gutenberg, headers, prefaces and illustration notes removed. Sentences end at full stops,
+question and exclamation marks and paragraph breaks, never after an initial or \emph{Mr.}
+
+\textsc{Feeling.} AFINN-165 (F.\,Å. Nielsen, 2011), some 3,400 words scored $-5$ to $+5$, summed per sentence.
+Names are not scored.
+
+\textsc{Chance.} Every claim about order is tested against two hundred shuffles of the same sentences. $z$ is how
+far the book stands from them, in standard deviations; only $|z|\ge3$ is read as a property of the book.
+
+\textsc{Layout.} The choices on page~2 were made by \texttt{figures-02.py} from these numbers; nothing was moved by
+hand.
+\end{multicols}
+\vfill
+{\monofont\fontsize{5.6}{7.8}\selectfont
+LABYRINTHOGRAPHY, ISSUE \#2. 32 PAGES, A5, BLACK ONLY, PAMPHLET STITCH.\\
+SET IN EB GARAMOND AND IBM PLEX MONO. CODE: GITHUB.COM/SLOEV/ZINES.\\
+EVERY NUMBER, IMAGE AND PAGE ORDER IS MADE BY THE CODE.\\
+ALL FIVE BOOKS ARE IN THE PUBLIC DOMAIN.\par}
+}
+
+% ============================================================ 32 back cover
+\noindent\mono{Labyrinthography}\hfill\mono{\issue}\par
+\vfill
+\begin{center}\vocabdisc{\cdir vocab-\rich.png}{\textwidth}\end{center}
+\vfill
+\noindent\mono{Every dot is a word \richShort\ uses}\hfill\mono{\richTypes\ of \lab{vocab-words}}
+
+\end{document}

@@ -384,7 +384,7 @@ DARK = {"dark", "darker", "darkest", "darkness", "darkened", "black", "shadow", 
         "blackness", "shade", "shady", "night", "midnight", "unlit", "dull", "grey", "gray", "smoke", "smoky"}
 
 
-def light_meter(book, out_png, wmm=120.0, hmm=7.0, window=3000):
+def light_meter(book, out_png, wmm=120.0, hmm=7.0, window=3000, rows=60):
     words = [w.lower() for s in book.sentences for w in s.words]
     L = np.array([w in LIGHT for w in words], float); D = np.array([w in DARK for w in words], float)
     k = np.ones(window)
@@ -394,7 +394,7 @@ def light_meter(book, out_png, wmm=120.0, hmm=7.0, window=3000):
     tone = np.where(l + d >= 3, tone, 1.0)        # too few light or dark words nearby: left blank
     W = 1200
     xs = np.linspace(0, len(tone) - 1, W).astype(int)
-    img = np.tile(tone[xs], (60, 1))
+    img = np.tile(tone[xs], (rows, 1))         # rows = 1200 * hmm / wmm keeps the strip at its printed height
     import os
     import sys as _sys
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))

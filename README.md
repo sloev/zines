@@ -9,7 +9,7 @@ Zines by supernihil, with the code that makes them. Published at
 
 | zine | what it is | issues |
 |---|---|---|
-| [labyrinthography](zines/labyrinthography/) | Novels drawn as the walk their sentences make | [00 (pilot)](zines/labyrinthography/issues/issue-00/), [01](zines/labyrinthography/issues/issue-01/) |
+| [labyrinthography](zines/labyrinthography/) | Novels drawn as the walk their sentences make | [01](zines/labyrinthography/issues/issue-01/), [02](zines/labyrinthography/issues/issue-02/) |
 
 ## Layout
 
